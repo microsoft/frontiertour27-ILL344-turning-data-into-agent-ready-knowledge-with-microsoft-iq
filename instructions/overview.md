@@ -288,25 +288,21 @@ Work IQ is available as a plugin, so you install it instead of adding the MCP se
 1. In the GitHub Copilot app, select **Customize**, and then select **Browse**.
 2. Search for +++workiq+++.
 3. Under **Plugins**, find **WorkIQ** from Microsoft ("Find answers across Microsoft 365 emails, meetings, documents, and Teams messages"), and select **Install**.
-4. Select **New** and ask:
-
-    +++Check my recent emails about CALD-201. Summarize the open actions, who owns them, and the deadlines.+++
-
-5. If the chat shows **Extension "workiq" needs you to sign in to MCP server "workiq"**, select **Sign in**. Before you sign in, the agent may answer that it can't check your emails. That's expected.
-6. A Microsoft Entra sign-in page opens in the browser. Sign in with:
+4. Switch to the **Installed** tab, find **workiq**, and select **Sign in**. A Microsoft Entra sign-in page opens in the browser. Sign in with:
 
     > [!Help] **No sign-in page?** If you selected **Sign in** and the app keeps loading but no sign-in page appears, the page probably opened behind your other windows. Minimize the other windows **inside the lab virtual machine**, such as the GitHub Copilot app and Visual Studio Code, until you see it. Keep the outer browser hosting the Skillable lab open.
 
     - **Username**: +++@lab.CloudPortalCredential(User1).Username+++
     - **Temporary Access Pass**: +++@lab.CloudPortalCredential(User1).AccessToken+++
 
-    At the **Enter Temporary Access Pass** screen, enter the pass above and select **Sign in**.
+    At the **Enter Temporary Access Pass** screen, enter the pass above and select **Sign in**. Then return to the GitHub Copilot app.
 
-7. Return to the GitHub Copilot app and send the same question again:
+5. Confirm that **workiq** is toggled on and has a green check mark. If sign-in still fails, let a proctor know.
+6. Select **New** and ask:
 
     +++Check my recent emails about CALD-201. Summarize the open actions, who owns them, and the deadlines.+++
 
-    Confirm that Work IQ returns a summary of the sample emails. If sign-in still fails or the chat reports that the MCP server is not configured, let a proctor know.
+    Confirm that Work IQ returns a summary of the sample emails.
 
 ===
 # Exercise 4: Foundry IQ
