@@ -288,7 +288,7 @@ Work IQ is available as a plugin, so you install it instead of adding the MCP se
 1. In the GitHub Copilot app, select **Customize**, and then select **Browse**.
 2. Search for +++workiq+++.
 3. Under **Plugins**, find **WorkIQ** from Microsoft ("Find answers across Microsoft 365 emails, meetings, documents, and Teams messages"), and select **Install**.
-4. Switch to the **Installed** tab, find **workiq**, and select **Sign in**. A Microsoft Entra sign-in page opens in the browser. Sign in with:
+4. Switch to the **Installed** tab. Under **MCP Servers**, find **workiq** and select **Sign in**. A Microsoft Entra sign-in page opens in the browser. Sign in with:
 
     > [!Help] **No sign-in page?** If you selected **Sign in** and the app keeps loading but no sign-in page appears, the page probably opened behind your other windows. Minimize the other windows **inside the lab virtual machine**, such as the GitHub Copilot app and Visual Studio Code, until you see it. Keep the outer browser hosting the Skillable lab open.
 
