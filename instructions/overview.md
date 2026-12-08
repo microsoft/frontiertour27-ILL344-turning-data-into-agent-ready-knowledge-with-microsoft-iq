@@ -159,41 +159,18 @@ Before calling Fabric IQ from code, explore the data and relationships in the Fa
 
 ## Use Fabric IQ in the GitHub Copilot app
 
-You will add two MCP servers, one for the ontology and one for the data agent, and test each one before adding the next. Both sign you in with your Microsoft Entra account, so they don't need headers.
+Add the Fabric data agent as an MCP server. It signs you in with your Microsoft Entra account, so it doesn't need headers.
 
-In Visual Studio Code, open the **.env** file in the lab folder and find **FABRIC_ONTOLOGY_MCP_URL** and **FABRIC_DATA_AGENT_MCP_URL**. Keep the file open so you can switch back to it when each URL is needed.
-
-### Add the ontology server
+In Visual Studio Code, open the **.env** file in the lab folder and find **FABRIC_DATA_AGENT_MCP_URL**. Keep the file open so you can switch back to it when the URL is needed.
 
 1. In the GitHub Copilot app, select **Customize**, and then select **Add > MCP Server...**.
-2. Enter these values, and then select **Add server**:
-    - **Server name**: +++fabric-iq-ontology+++
-    - **Server type**: HTTP
-    - **URL**: switch to Visual Studio Code, copy the complete **FABRIC_ONTOLOGY_MCP_URL** value from **.env**, and switch back to the app to paste it. Copy only the URL after the first **=**, without surrounding quotes.
-3. Switch to the **Installed** tab. Under **MCP Servers**, find **fabric-iq-ontology** and select **Sign in**.
-4. **Minimize the GitHub Copilot app and Visual Studio Code** inside the lab virtual machine. The Microsoft Entra sign-in page opens as a browser pop-up behind them.
-5. Sign in with:
-
-    - **Username**: +++@lab.CloudPortalCredential(User1).Username+++
-    - **Temporary Access Pass**: +++@lab.CloudPortalCredential(User1).AccessToken+++
-
-    At the **Enter Temporary Access Pass** screen, enter the pass above and select **Sign in**. Then return to the GitHub Copilot app.
-
-6. Confirm that **fabric-iq-ontology** is toggled on and has a green check mark. If sign-in still fails, let a proctor know.
-7. Select **New** and ask:
-
-    +++Which Caldova medicinal products contain Caldovexine, and which manufacturers make it?+++
-
-### Add the data agent server
-
-1. Select **Customize**, and then select **Add > MCP Server...** again.
 2. Enter these values, and then select **Add server**:
     - **Server name**: +++fabric-iq-data-agent+++
     - **Server type**: HTTP
     - **URL**: switch to Visual Studio Code, copy the complete **FABRIC_DATA_AGENT_MCP_URL** value from **.env**, and switch back to the app to paste it. Copy only the URL after the first **=**, without surrounding quotes.
-3. On the **Installed** tab, find **fabric-iq-data-agent** and select **Sign in**.
+3. Switch to the **Installed** tab. Under **MCP Servers**, find **fabric-iq-data-agent** and select **Sign in**.
 4. **Minimize the GitHub Copilot app and Visual Studio Code** inside the lab virtual machine. The Microsoft Entra sign-in page opens as a browser pop-up behind them.
-5. Sign in with the same lab credentials:
+5. Sign in with:
 
     - **Username**: +++@lab.CloudPortalCredential(User1).Username+++
     - **Temporary Access Pass**: +++@lab.CloudPortalCredential(User1).AccessToken+++
