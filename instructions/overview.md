@@ -134,19 +134,15 @@ Before calling Fabric IQ from code, explore the data and relationships in the Fa
 
 1. In the browser, go to +++https://app.fabric.microsoft.com+++ and sign in with your lab account.
 2. Select **Workspaces** and open the workspace whose name starts with **CaldovaSupplyChain-**.
-3. Open **CaldovaSupplierAnalytics**, then expand **Tables** to preview these tables:
-    - **ActiveSubstance**, **MedicinalProduct**, and **ProductActiveSubstance**: find **SUB-001** and follow its ID through the linking table to a product.
-    - **DimSupplier** and **SupplierPerformance**: find the **SupplierID** for Meridian API Works and look at a few of its weekly rows. Notice the **OTIF12moPct** and **BatchRejectionRatePct** columns.
-4. Return to the workspace and open **CaldovaMedicinalProductOntology**. Inspect **MedicinalProduct**, **ActiveSubstance**, and **Manufacturer**, and the **contains** and **manufactures** relationships. The ontology gives business meaning to the table relationships.
-5. Return to the workspace and open the **SupplierSM** semantic model. Explore the relationship diagram and follow the line from **SupplierPerformance** to **DimSupplier**. In the **Data** pane, expand **SupplierPerformance** and find the **Latest OTIF %** and **OTIF % Delta 4 Weeks** measures. For this step, focus on how the model turns weekly rows into ready-made metrics.
-6. Return to the workspace and open **CaldovaSupplierDataAgent**. Review its data sources: **SupplierSM** and **CaldovaMedicinalProductOntology**. Open the agent's instructions to see which source answers which kind of question, and how it joins a manufacturer in the ontology to a supplier in **SupplierSM** by ID.
+3. Open the **CaldovaSupplierAnalytics** lakehouse and expand **Tables**. Preview a couple of tables, such as **MedicinalProduct** and **SupplierPerformance**, to see the raw data.
+4. Return to the workspace and open **CaldovaMedicinalProductOntology**. Look at its entity types, such as **MedicinalProduct** and **Manufacturer**, and the relationships between them.
+5. Return to the workspace and open the **SupplierSM** semantic model. Look at the relationship diagram, and find a measure such as **Latest OTIF %** in the **Data** pane.
+6. Return to the workspace and open **CaldovaSupplierDataAgent**. Note its two data sources: **SupplierSM** and **CaldovaMedicinalProductOntology**.
 7. In the data agent's chat pane, ask:
 
     +++What are Meridian API Works' latest OTIF and batch rejection rate?+++
 
-    Wait for the answer, then review the steps the data agent shows for it. Find the query it ran against **SupplierSM**.
-
-**Trace the relationship:** Use **ProductActiveSubstance** to connect **SUB-001** to a medicinal product. Keep that relationship and Meridian API Works' rows available to compare with the notebook's answers.
+    Wait for the answer, then expand the steps the data agent shows to see the query it ran.
 
 ## Call Fabric IQ from the notebook
 
