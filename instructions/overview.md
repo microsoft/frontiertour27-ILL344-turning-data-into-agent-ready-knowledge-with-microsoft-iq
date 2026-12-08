@@ -170,9 +170,11 @@ In Visual Studio Code, open the **.env** file in the lab folder and find **FABRI
     - **Server name**: +++fabric-iq-ontology+++
     - **Server type**: HTTP
     - **URL**: switch to Visual Studio Code, copy the complete **FABRIC_ONTOLOGY_MCP_URL** value from **.env**, and switch back to the app to paste it. Copy only the URL after the first **=**, without surrounding quotes.
-3. Switch to the **Installed** tab. Under **MCP Servers**, find **fabric-iq-ontology** and select **Sign in**. A Microsoft Entra sign-in page opens in the browser. Sign in with:
+3. Switch to the **Installed** tab. Under **MCP Servers**, find **fabric-iq-ontology** and select **Sign in**. A Microsoft Entra sign-in page opens in the browser.
 
     > [!Help] **No sign-in page?** If you selected **Sign in** and the app keeps loading but no sign-in page appears, the page probably opened behind your other windows. Minimize the other windows **inside the lab virtual machine**, such as the GitHub Copilot app and Visual Studio Code, until you see it. Keep the outer browser hosting the Skillable lab open.
+
+    Sign in with:
 
     - **Username**: +++@lab.CloudPortalCredential(User1).Username+++
     - **Temporary Access Pass**: +++@lab.CloudPortalCredential(User1).AccessToken+++
@@ -191,9 +193,11 @@ In Visual Studio Code, open the **.env** file in the lab folder and find **FABRI
     - **Server name**: +++fabric-iq-data-agent+++
     - **Server type**: HTTP
     - **URL**: switch to Visual Studio Code, copy the complete **FABRIC_DATA_AGENT_MCP_URL** value from **.env**, and switch back to the app to paste it. Copy only the URL after the first **=**, without surrounding quotes.
-3. On the **Installed** tab, find **fabric-iq-data-agent** and select **Sign in**. Complete the sign-in in the browser with the same lab credentials:
+3. On the **Installed** tab, find **fabric-iq-data-agent** and select **Sign in**. A Microsoft Entra sign-in page opens in the browser.
 
     > [!Help] **No sign-in page?** If you selected **Sign in** and the app keeps loading but no sign-in page appears, the page probably opened behind your other windows. Minimize the other windows **inside the lab virtual machine**, such as the GitHub Copilot app and Visual Studio Code, until you see it. Keep the outer browser hosting the Skillable lab open.
+
+    Sign in with the same lab credentials:
 
     - **Username**: +++@lab.CloudPortalCredential(User1).Username+++
     - **Temporary Access Pass**: +++@lab.CloudPortalCredential(User1).AccessToken+++
@@ -243,9 +247,11 @@ Work IQ is available as a plugin, so you install it instead of adding the MCP se
 1. In the GitHub Copilot app, select **Customize**, and then select **Browse**.
 2. Search for +++workiq+++.
 3. Under **Plugins**, find **WorkIQ** from Microsoft ("Find answers across Microsoft 365 emails, meetings, documents, and Teams messages"), and select **Install**.
-4. Switch to the **Installed** tab. Under **MCP Servers**, find **workiq** and select **Sign in**. A Microsoft Entra sign-in page opens in the browser. Sign in with:
+4. Switch to the **Installed** tab. Under **MCP Servers**, find **workiq** and select **Sign in**. A Microsoft Entra sign-in page opens in the browser.
 
     > [!Help] **No sign-in page?** If you selected **Sign in** and the app keeps loading but no sign-in page appears, the page probably opened behind your other windows. Minimize the other windows **inside the lab virtual machine**, such as the GitHub Copilot app and Visual Studio Code, until you see it. Keep the outer browser hosting the Skillable lab open.
+
+    Sign in with:
 
     - **Username**: +++@lab.CloudPortalCredential(User1).Username+++
     - **Temporary Access Pass**: +++@lab.CloudPortalCredential(User1).AccessToken+++
