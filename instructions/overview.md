@@ -33,13 +33,7 @@ Sign in to the virtual machine with these credentials:
 Your Azure resources, search indexes, Fabric items, Work IQ app registration, and sample emails are already created for you.
 
 1. In Visual Studio Code, open the **.env** file in the main lab folder.
-2. Verify that it includes values for these environment variables (among others):
-    - *FOUNDRY_IQ_MCP_URL*
-    - *FABRIC_ONTOLOGY_MCP_URL*
-    - *FABRIC_DATA_AGENT_MCP_URL*
-    - *WORK_IQ_ENTRA_APP_ID*
-
-    If any are missing or empty, let a proctor know. You'll add **WEB_IQ_KEY** yourself in Exercise 1.
+2. Check that the file is 29 lines long and that every setting has a value after the **=**. If it's shorter, or any value is empty, let a proctor know.
 
 ### Sign in to the Azure portal
 
@@ -134,19 +128,15 @@ Before calling Fabric IQ from code, explore the data and relationships in the Fa
 
 1. In the browser, go to +++https://app.fabric.microsoft.com+++ and sign in with your lab account.
 2. Select **Workspaces** and open the workspace whose name starts with **CaldovaSupplyChain-**.
-3. Open **CaldovaSupplierAnalytics**, then expand **Tables** to preview these tables:
-    - **ActiveSubstance**, **MedicinalProduct**, and **ProductActiveSubstance**: find **SUB-001** and follow its ID through the linking table to a product.
-    - **DimSupplier** and **SupplierPerformance**: find the **SupplierID** for Meridian API Works and look at a few of its weekly rows. Notice the **OTIF12moPct** and **BatchRejectionRatePct** columns.
-4. Return to the workspace and open **CaldovaMedicinalProductOntology**. Inspect **MedicinalProduct**, **ActiveSubstance**, and **Manufacturer**, and the **contains** and **manufactures** relationships. The ontology gives business meaning to the table relationships.
-5. Return to the workspace and open the **SupplierSM** semantic model. Explore the relationship diagram and follow the line from **SupplierPerformance** to **DimSupplier**. In the **Data** pane, expand **SupplierPerformance** and find the **Latest OTIF %** and **OTIF % Delta 4 Weeks** measures. For this step, focus on how the model turns weekly rows into ready-made metrics.
-6. Return to the workspace and open **CaldovaSupplierDataAgent**. Review its data sources: **SupplierSM** and **CaldovaMedicinalProductOntology**. Open the agent's instructions to see which source answers which kind of question, and how it joins a manufacturer in the ontology to a supplier in **SupplierSM** by ID.
+3. Open the **CaldovaSupplierAnalytics** lakehouse and expand **Tables**. Preview a couple of tables, such as **MedicinalProduct** and **SupplierPerformance**, to see the raw data.
+4. Return to the workspace and open **CaldovaMedicinalProductOntology**. Look at its entity types, such as **MedicinalProduct** and **Manufacturer**, and the relationships between them.
+5. Return to the workspace and open the **SupplierSM** semantic model. Look at the relationship diagram, and find a measure such as **Latest OTIF %** in the **Data** pane.
+6. Return to the workspace and open **CaldovaSupplierDataAgent**. Note its two data sources: **SupplierSM** and **CaldovaMedicinalProductOntology**.
 7. In the data agent's chat pane, ask:
 
     +++What are Meridian API Works' latest OTIF and batch rejection rate?+++
 
-    Wait for the answer, then review the steps the data agent shows for it. Find the query it ran against **SupplierSM**.
-
-**Trace the relationship:** Use **ProductActiveSubstance** to connect **SUB-001** to a medicinal product. Keep that relationship and Meridian API Works' rows available to compare with the notebook's answers.
+    Wait for the answer, then expand the steps the data agent shows to see the query it ran.
 
 ## Call Fabric IQ from the notebook
 
@@ -163,53 +153,30 @@ Before calling Fabric IQ from code, explore the data and relationships in the Fa
 
 ## Use Fabric IQ in the GitHub Copilot app
 
-You will add two MCP servers, one for the ontology and one for the data agent, and test each one before adding the next. Both sign you in with your Microsoft Entra account, so they don't need headers.
+Add the Fabric data agent as an MCP server. It signs you in with your Microsoft Entra account, so it doesn't need headers.
 
-In Visual Studio Code, open the **.env** file in the lab folder and find **FABRIC_ONTOLOGY_MCP_URL** and **FABRIC_DATA_AGENT_MCP_URL**. Keep the file open so you can switch back to it when each URL is needed.
-
-### Add the ontology server
+In Visual Studio Code, open the **.env** file in the lab folder and find **FABRIC_DATA_AGENT_MCP_URL**. Keep the file open so you can switch back to it when the URL is needed.
 
 1. In the GitHub Copilot app, select **Customize**, and then select **Add > MCP Server...**.
-2. Enter these values, and then select **Add server**:
-    - **Server name**: +++fabric-iq-ontology+++
-    - **Server type**: HTTP
-    - **URL**: switch to Visual Studio Code, copy the complete **FABRIC_ONTOLOGY_MCP_URL** value from **.env**, and switch back to the app to paste it. Copy only the URL after the first **=**, without surrounding quotes.
-3. Switch to the **Installed** tab. Under **MCP Servers**, find **fabric-iq-ontology** and select **Sign in**. A Microsoft Entra sign-in page opens in the browser. Sign in with:
-
-    > [!Help] **No sign-in page?** If you selected **Sign in** and the app keeps loading but no sign-in page appears, the page probably opened behind your other windows. Minimize the other windows **inside the lab virtual machine**, such as the GitHub Copilot app and Visual Studio Code, until you see it. Keep the outer browser hosting the Skillable lab open.
-
-    - **Username**: +++@lab.CloudPortalCredential(User1).Username+++
-    - **Temporary Access Pass**: +++@lab.CloudPortalCredential(User1).AccessToken+++
-
-    At the **Enter Temporary Access Pass** screen, enter the pass above and select **Sign in**. Then return to the GitHub Copilot app.
-
-4. Confirm that **fabric-iq-ontology** is toggled on and has a green check mark. If sign-in still fails, let a proctor know.
-5. Select **New** and ask:
-
-    +++Which Caldova medicinal products contain Caldovexine, and which manufacturers make it?+++
-
-### Add the data agent server
-
-1. Select **Customize**, and then select **Add > MCP Server...** again.
 2. Enter these values, and then select **Add server**:
     - **Server name**: +++fabric-iq-data-agent+++
     - **Server type**: HTTP
     - **URL**: switch to Visual Studio Code, copy the complete **FABRIC_DATA_AGENT_MCP_URL** value from **.env**, and switch back to the app to paste it. Copy only the URL after the first **=**, without surrounding quotes.
-3. On the **Installed** tab, find **fabric-iq-data-agent** and select **Sign in**. Complete the sign-in in the browser with the same lab credentials:
-
-    > [!Help] **No sign-in page?** If you selected **Sign in** and the app keeps loading but no sign-in page appears, the page probably opened behind your other windows. Minimize the other windows **inside the lab virtual machine**, such as the GitHub Copilot app and Visual Studio Code, until you see it. Keep the outer browser hosting the Skillable lab open.
+3. Switch to the **Installed** tab. Under **MCP Servers**, find **fabric-iq-data-agent** and select **Sign in**.
+4. **Minimize the GitHub Copilot app and Visual Studio Code** inside the lab virtual machine. The Microsoft Entra sign-in page opens as a browser pop-up behind them.
+5. Sign in with:
 
     - **Username**: +++@lab.CloudPortalCredential(User1).Username+++
     - **Temporary Access Pass**: +++@lab.CloudPortalCredential(User1).AccessToken+++
 
     At the **Enter Temporary Access Pass** screen, enter the pass above and select **Sign in**. Then return to the GitHub Copilot app.
 
-4. Confirm that **fabric-iq-data-agent** is toggled on and has a green check mark. If sign-in still fails, let a proctor know.
-5. Select **New** and ask:
+6. Confirm that **fabric-iq-data-agent** is toggled on and has a green check mark. If sign-in still fails, let a proctor know.
+7. Select **New** and ask:
 
     +++How did Meridian API Works' OTIF change over the last four weekly snapshots?+++
 
-6. Expand the tool call results in the chat to find the **deepLinkUrl**. Navigate to that URL to see how the Data Agent came up with the answer.
+8. Expand the tool call results in the chat to find the **deepLinkUrl**. Navigate to that URL to see how the Data Agent came up with the answer.
 
 ===
 # Exercise 3: Work IQ
@@ -247,17 +214,17 @@ Work IQ is available as a plugin, so you install it instead of adding the MCP se
 1. In the GitHub Copilot app, select **Customize**, and then select **Browse**.
 2. Search for +++workiq+++.
 3. Under **Plugins**, find **WorkIQ** from Microsoft ("Find answers across Microsoft 365 emails, meetings, documents, and Teams messages"), and select **Install**.
-4. Switch to the **Installed** tab. Under **MCP Servers**, find **workiq** and select **Sign in**. A Microsoft Entra sign-in page opens in the browser. Sign in with:
-
-    > [!Help] **No sign-in page?** If you selected **Sign in** and the app keeps loading but no sign-in page appears, the page probably opened behind your other windows. Minimize the other windows **inside the lab virtual machine**, such as the GitHub Copilot app and Visual Studio Code, until you see it. Keep the outer browser hosting the Skillable lab open.
+4. Switch to the **Installed** tab. Under **MCP Servers**, find **workiq** and select **Sign in**.
+5. **Minimize the GitHub Copilot app and Visual Studio Code** inside the lab virtual machine. The Microsoft Entra sign-in page opens as a browser pop-up behind them.
+6. Sign in with:
 
     - **Username**: +++@lab.CloudPortalCredential(User1).Username+++
     - **Temporary Access Pass**: +++@lab.CloudPortalCredential(User1).AccessToken+++
 
     At the **Enter Temporary Access Pass** screen, enter the pass above and select **Sign in**. Then return to the GitHub Copilot app.
 
-5. Confirm that **workiq** is toggled on and has a green check mark. If sign-in still fails, let a proctor know.
-6. Select **New** and ask:
+7. Confirm that **workiq** is toggled on and has a green check mark. If sign-in still fails, let a proctor know.
+8. Select **New** and ask:
 
     +++Check my recent emails about CALD-201. Summarize the open actions, who owns them, and the deadlines.+++
 
