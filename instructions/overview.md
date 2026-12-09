@@ -237,17 +237,13 @@ Foundry IQ knowledge bases combine knowledge sources, such as search indexes and
 
 Caldova's distribution team needs to decide whether goods can be distributed after the temperature excursion on shipment **SHIP-VC-1026-BOS-FRA**. Now you will query a Foundry IQ knowledge base over Caldova's own documents to investigate what happened and find the final distribution decision.
 
-## Inspect the documents before running code
+## Explore the indexes
 
-Your Foundry IQ service already has two indexes of Caldova supplier and sourcing documents. Look at what's indexed and compare it with the original files before you build knowledge bases over them.
+Your Foundry IQ service already has two indexes of Caldova supplier and sourcing documents.
 
 1. In the Azure portal, search for +++ill344-search+++ in the top search bar and select your Foundry IQ service (it will look like *ill344-search-.....*).
-2. Select **Search management > Indexes**. Note the two indexes, **supplier-evidence** and **sourcing-documents**, and their document counts. Each document is a chunk of a source file. If either index is missing or empty, ask a proctor before continuing.
-3. Open **supplier-evidence**, then open **Search explorer**. In the search text box, enter +++SHIP-VC-1026-BOS-FRA+++ and select **Search**. Inspect a result's **chunk**, **title**, **blob_path**, and page-number fields.
-4. In File Explorer, open **Desktop > aitour-ILL344 > data > caldova > pdfs**. Open **TL-VCL-1026.pdf** and **EXC-VC-1026-04.pdf** in Microsoft Edge. Find the temperature record and the disposition evidence.
-5. Finally, open **CAL-POL-PUR-001.pdf** from the same folder and find an approval or escalation rule. Unlike the shipment records, this policy is not in either pre-created index. The notebook will introduce a file knowledge source and upload the policy directly.
-
-**Compare the records:** Follow the shipment identifier from the temperature logger to the investigation report. Find both the initial quarantine status and the final disposition. Keep these records open to check whether the generated answer distinguishes the two stages.
+2. Select **Search management > Indexes**. You should see two indexes, **supplier-evidence** and **sourcing-documents**.
+3. Open **supplier-evidence**, then open **Search explorer**. Enter +++SHIP-VC-1026-BOS-FRA+++ and select **Search**. Each result is a chunk of a source PDF.
 
 ## Call Foundry IQ from the notebook
 
@@ -259,12 +255,6 @@ Your Foundry IQ service already has two indexes of Caldova supplier and sourcing
 > 1. Select **Restart** from the notebook toolbar at the top. If that doesn't work:
 > 2. Select **Developer: Reload Window** from the VS Code command palette. If that doesn't work:
 > 3. Close VS Code completely and restart it. Reopen the lab folder and notebook. If cells still get stuck, let a proctor know.
-
-## Verify what you built in the portal
-
-1. Return to your Foundry IQ service. Select **Agentic retrieval > Knowledge bases** and refresh the list.
-2. Find **caldova-policy-knowledge-base** and **caldova-supply-chain-knowledge-base**. Inspect their knowledge sources. The first uses the policy file. The second uses that file plus **supplier-evidence-knowledge-source** and **sourcing-documents-knowledge-source**.
-3. Select **Agentic retrieval > Knowledge sources**. Compare **file-docs-knowledge-source**, which the service indexed for you from the uploaded policy file, with **supplier-evidence-knowledge-source**, which points to the index you inspected earlier.
 
 ## Use Foundry IQ in the GitHub Copilot app
 
