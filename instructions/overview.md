@@ -33,13 +33,7 @@ Sign in to the virtual machine with these credentials:
 Your Azure resources, search indexes, Fabric items, Work IQ app registration, and sample emails are already created for you.
 
 1. In Visual Studio Code, open the **.env** file in the main lab folder.
-2. Verify that it includes values for these environment variables (among others):
-    - *FOUNDRY_IQ_MCP_URL*
-    - *FABRIC_ONTOLOGY_MCP_URL*
-    - *FABRIC_DATA_AGENT_MCP_URL*
-    - *WORK_IQ_ENTRA_APP_ID*
-
-    If any are missing or empty, let a proctor know. You'll add **WEB_IQ_KEY** yourself in Exercise 1.
+2. Check that the file is 29 lines long and that every setting has a value after the **=**. If it's shorter, or any value is empty, let a proctor know.
 
 ### Sign in to the Azure portal
 
