@@ -34,6 +34,7 @@ This repository is a Microsoft AI Tour session content repository and should:
 - All README files should be kept up to date
 - Unused folders (containing only a placeholder README) should be removed before release
 - Always clear notebook outputs and reset execution counts before committing `.ipynb` files
+- The "Verify environment variables" step in `instructions/overview.md` tells attendees the generated `.env` is 29 lines long (22 settings, plus the comments and blank lines from `infra/setup-knowledge.ps1`). If you add or remove a variable that the setup scripts write (the `.env` template in `infra/setup-knowledge.ps1` or a `set_key` call in an `infra/*.py` script), update that line count
 
 ### Issue Management
 When a user reports a problem, asks a question that should be tracked, or wants to file an issue:
