@@ -3,6 +3,7 @@
 import base64
 import json
 import os
+import random
 import re
 import time
 from pathlib import Path
@@ -19,6 +20,9 @@ FABRIC_SCOPE = f"{FABRIC_API_URL}/.default"
 SEMANTIC_MODEL_NAME = "SupplierSM"
 DATA_AGENT_NAME = "CaldovaSupplierDataAgent"
 OPERATION_TIMEOUT_SECONDS = 300
+# Many labs can start at once, so retry Fabric throttling (HTTP 429) with backoff.
+MAX_THROTTLE_RETRIES = 6
+MAX_THROTTLE_DELAY_SECONDS = 60
 SEMANTIC_MODEL_TABLES = {
     "DimAuditResult",
     "DimDate",
@@ -68,13 +72,28 @@ class Fabric:
             timeout=60,
         )
 
+    def request(self, method: str, url: str, **kwargs) -> httpx.Response:
+        """Send a request, retrying when Fabric throttles it with HTTP 429."""
+        for attempt in range(MAX_THROTTLE_RETRIES + 1):
+            response = self.client.request(method, url, **kwargs)
+            if response.status_code != httpx.codes.TOO_MANY_REQUESTS or attempt == MAX_THROTTLE_RETRIES:
+                return response
+            retry_after = response.headers.get("Retry-After", "")
+            if retry_after.isdigit():
+                delay = int(retry_after) + random.uniform(0, 2)
+            else:
+                delay = random.uniform(1, min(5 * 2**attempt, MAX_THROTTLE_DELAY_SECONDS))
+            print(f"Fabric throttled {method} {url} (HTTP 429). Retrying in {delay:.0f} seconds...")
+            time.sleep(delay)
+        return response
+
     def wait(self, response: httpx.Response) -> httpx.Response:
         if response.status_code != httpx.codes.ACCEPTED or "Location" not in response.headers:
             return response
         location = response.headers["Location"]
         deadline = time.monotonic() + OPERATION_TIMEOUT_SECONDS
         while time.monotonic() < deadline:
-            operation = self.client.get(location)
+            operation = self.request("GET", location)
             operation.raise_for_status()
             payload = operation.json()
             status = payload.get("status")
@@ -86,7 +105,7 @@ class Fabric:
         raise TimeoutError(f"Timed out waiting for the Fabric operation at {location}.")
 
     def call(self, method: str, url: str, **kwargs) -> httpx.Response:
-        response = self.client.request(method, url, **kwargs)
+        response = self.request(method, url, **kwargs)
         response.raise_for_status()
         return self.wait(response)
 
@@ -100,7 +119,7 @@ class Fabric:
 
     def get_definition(self, item_url: str) -> list[dict]:
         """Return a Fabric item's definition parts, waiting for the operation if needed."""
-        response = self.client.post(f"{item_url}/getDefinition")
+        response = self.request("POST", f"{item_url}/getDefinition")
         response.raise_for_status()
         if response.status_code == httpx.codes.ACCEPTED:
             self.wait(response)
