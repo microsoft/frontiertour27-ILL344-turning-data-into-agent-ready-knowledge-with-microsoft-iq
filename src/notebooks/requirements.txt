@@ -8,7 +8,7 @@ ipykernel==7.2.0
 mcp==1.30.0
 microsoft-fabric-api==0.1.0b24
 msal==1.39.0
-pyarrow==23.0.1
+pyarrow==26.0.1
 python-dotenv==1.2.2
 requests==2.33.0
 rich==15.0.0
